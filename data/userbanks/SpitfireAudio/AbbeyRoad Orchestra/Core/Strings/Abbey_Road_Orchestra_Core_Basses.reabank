@@ -1,0 +1,73 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Strings: Basses
+// Default Spitfire Player Keyswitches: MIDI 0 .. MIDI 15
+// (C-1 .. D#0 when Middle C = C4  |  C-2 .. D#-1 when Middle C = C3)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Strings" n="Basses"
+//! m="Default keyswitches: MIDI 0 (C-1/C-2) through MIDI 15 (D#0/D#-1)"
+//! id=8a4b2c10-6f3e-4d1a-9c01-a0b0c0d00001
+Bank * * Basses
+
+//"Performance Legato" (MIDI 0 | C-1 / C-2)
+//! c=legato i=legato o=note:0
+20 Performance Legato
+
+//"Lyrical Legato" (MIDI 1 | C#-1 / C#-2)
+//! c=legato i=legato o=note:1
+21 Lyrical Legato
+
+//"Long" (MIDI 2 | D-1 / D-2)
+//! c=long i=note-whole o=note:2
+1 Long
+
+//"Long Flautando" (MIDI 3 | D#-1 / D#-2)
+//! c=long-light i=flautando o=note:3
+8 Long Flautando
+
+//"Spiccatissimo" (MIDI 4 | E-1 / E-2)
+//! c=short i=spiccato o=note:4
+62 Spiccatissimo
+
+//"Spiccato" (MIDI 5 | F-1 / F-2)
+//! c=short i=spiccato o=note:5
+42 Spiccato
+
+//"Staccato" (MIDI 6 | F#-1 / F#-2)
+//! c=short i=staccato o=note:6
+40 Staccato
+
+//"Marcato" (MIDI 7 | G-1 / G-2)
+//! c=short-dark i=marcato o=note:7
+52 Marcato
+
+//"Tremolo" (MIDI 8 | G#-1 / G#-2)
+//! c=long-dark i=tremolo o=note:8
+11 Tremolo
+
+//"Long Harmonics" (MIDI 9 | A-1 / A-2)
+//! c=long-light i=harmonics o=note:9
+10 Long Harmonics
+
+//"Pizzicato" (MIDI 10 | A#-1 / A#-2)
+//! c=short-light i=pizz o=note:10
+56 Pizzicato
+
+//"Col Legno" (MIDI 11 | B-1 / B-2)
+//! c=short-light i=col-legno o=note:11
+58 Col Legno
+
+//"Trill Minor 2nd" (MIDI 12 | C0 / C-1)
+//! c=long i=trill-min2 o=note:12
+70 Trill Minor 2nd
+
+//"Trill Major 2nd" (MIDI 13 | C#0 / C#-1)
+//! c=long i=trill-maj2 o=note:13
+71 Trill Major 2nd
+
+//"Tremolo (Measured 150BPM)" (MIDI 14 | D0 / D-1)
+//! c=long-dark i=tremolo o=note:14
+81 Tremolo (Measured 150BPM)
+
+//"Tremolo (Measured 180BPM)" (MIDI 15 | D#0 / D#-1)
+//! c=long-dark i=tremolo o=note:15
+82 Tremolo (Measured 180BPM)

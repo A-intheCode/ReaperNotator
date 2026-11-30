@@ -1,0 +1,12 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Low Percussions: Djuns
+// Single technique mapped across keyboard (no keyswitches)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/Low Percussions" n="Djuns"
+//! m="All hits mapped across keyboard (no keyswitches)"
+//! id=8a4b2c10-6f3e-4d1a-9c02-a0b0c0d00006
+Bank * * Djuns
+
+//"Hard Felt"
+//! c=short-dark i=marcato-quarter
+1 Hard Felt

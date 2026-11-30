@@ -1,15 +1,11 @@
--- @description REAPER Notator 4.0.1: Native Musical Notation & Engraving Suite
+-- @description REAPER Notator 4.0.2: Native Musical Notation & Engraving Suite
 -- @author A-intheCode
--- @version 4.0.1
+-- @version 4.0.2
 -- @changelog
---   + v4.0.1:
---     - Stability updates, TAB right-click "String / Fret Assignment" menu, permanent global Smooth Line AA persistence & Synthesizer V Pro 2 fixes (automatic MIDI playback mute via Notator_SynthV_MIDI_Mute.jsfx, strict lyric/note overwrite & delete protection with confirmation dialog & 1-click Notes+Lyrics import — IMPORTANT: click 'Scripts -> Rescan' in Synthesizer V Studio Pro 2 after updating)
---     - [v4.0] Critical Fix - Negative Delay scanning save error: unified data/articulation_delays.json storage (next to articulation_overlaps.json), automatic Self-Healing & Heal DB button, cross-instrument snapshot guard, Open Folder, 1-click Save Manual Offset to JSON & Bottom Bar Negative Delay Settings button
---     - [v3.3.9] Interactive Percussion Drum Map: Piano Keys beside MIDI numbers, double-click yellow inline key rename (Tab/Shift+Tab), wider resizable sidebar (136-380 px) & centered multilingual Drum Map Manager (.txt Load/Save/Update/Rename/Delete)
---     - [v3.3.8] Opt-in Score Validator & Live Note Collision Check/Prevention: right-side issue drawer, red overflow bar blocks (Canvas & Piano Roll), dynamics/hairpin checks, 1-click auto-fixes & pulsing red glow on blocking notes
---     - [v3.3.7] Dynamics & Hairpins Multi-Selection, Group Move & Lossless Copy/Paste + Core Stability Fixes (Tempo Map sync, clean Slur/Unslur removal & resize-safe Hairpin clearance)
+--   + v4.0.2:
+--     - Optional Reaticulate Userbanks now included under data/userbanks/ for free personal use (not auto-linked — copy any desired .reabank into your own Reaticulate.reabank): Spitfire Audio Abbey Road Orchestra Core (Strings, Woodwinds, Low/High/Metal Percussions) and Abbey Road One (Thematic Horns, Thematic Trumpets) — all keyswitches mapped for Middle C = C4 (starting at C-1 / MIDI 0)
 -- @about
---   # REAPER Notator 4.0.1 (Exclusive Edition)
+--   # REAPER Notator 4.0.2 (Exclusive Edition)
 --   Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER.
 --   Requires ReaImGui v0.10+ (Dear ImGui for REAPER by cfillion) and Reaticulate.
 --   Note: Master Acoustic Studio VST3 ('Notator Acoustic Master') is supported on Windows (x64) and macOS (Universal2) only — Linux not supported.
@@ -22,15 +18,9 @@
 --   [nomain] README.md
 --   [nomain] modules/bin/notator_timer_x64.dll
 --   [nomain] data/icons/ReaperNotator_UI_Badge_1x.png
---   [nomain] data/icons/ReaperNotator_UI_Badge_125x.png
---   [nomain] data/icons/ReaperNotator_UI_Badge_150x.png
 --   [nomain] data/icons/ReaperNotator_UI_Badge_2x.png
---   [nomain] data/icons/ReaperNotator_UI_Badge_Transparent_64x64.png
 --   [nomain] data/icons/ReaperNotator_Settings_Banner_1x.png
---   [nomain] data/icons/ReaperNotator_Settings_Banner_125x.png
---   [nomain] data/icons/ReaperNotator_Settings_Banner_150x.png
 --   [nomain] data/icons/ReaperNotator_Settings_Banner_2x.png
---   [nomain] data/icons/ReaperNotator_UI_RN_Transparent_128x128.png
 --   [nomain] data/icons/toolbar_icons/toolbar_reaper_notator.png
 --   [nomain] data/icons/toolbar_icons/150/toolbar_reaper_notator.png
 --   [nomain] data/icons/toolbar_icons/200/toolbar_reaper_notator.png
@@ -77,7 +67,7 @@ local _0x3c = _0x2b .. "notator_3_core.bin"
 local _0x4d = io.open(_0x3c, "rb")
 if not _0x4d then
     if reaper and reaper.MB then
-        reaper.MB("REAPER Notator 4.0.1 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.0.1 - Integrity Error", 0)
+        reaper.MB("REAPER Notator 4.0.2 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.0.2 - Integrity Error", 0)
     end
     return
 end
@@ -86,7 +76,7 @@ _0x4d:close()
 
 if not _0x5e or #_0x5e < 16 or _0x5e:sub(1, 4) ~= "RN30" then
     if reaper and reaper.MB then
-        reaper.MB("Corrupted or invalid REAPER Notator 4.0.1 core binary.", "REAPER Notator 4.0.1 - Integrity Error", 0)
+        reaper.MB("Corrupted or invalid REAPER Notator 4.0.2 core binary.", "REAPER Notator 4.0.2 - Integrity Error", 0)
     end
     return
 end
@@ -152,7 +142,7 @@ end
 local _has_imgui = reaper and reaper.APIExists and reaper.APIExists("ImGui_CreateContext") and reaper.defer
 if _has_imgui then
     local _cfg = (reaper.APIExists("ImGui_ConfigFlags_None") and reaper.ImGui_ConfigFlags_None()) or 0
-    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.0.1", _cfg)
+    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.0.2", _cfg)
     if reaper.APIExists("ImGui_SetConfigVar") and reaper.APIExists("ImGui_ConfigVar_WindowsResizeFromEdges") then
         reaper.ImGui_SetConfigVar(_bctx, reaper.ImGui_ConfigVar_WindowsResizeFromEdges(), 1)
     end
@@ -173,8 +163,6 @@ if _has_imgui then
             local _added = 0
             local _specs = {
                 { 1.0,  _idir .. "ReaperNotator_Settings_Banner_1x.png" },
-                { 1.25, _idir .. "ReaperNotator_Settings_Banner_125x.png" },
-                { 1.5,  _idir .. "ReaperNotator_Settings_Banner_150x.png" },
                 { 2.0,  _idir .. "ReaperNotator_Settings_Banner_2x.png" },
             }
             for _i = 1, #_specs do
@@ -211,7 +199,7 @@ if _has_imgui then
 
     local _lang = (reaper.APIExists("GetExtState") and reaper.GetExtState("REAPER_Notator", "ui_language")) or "en"
     local _st_txt = (_lang == "de" and "Kern-Engine wird geladen...") or (_lang == "fr" and "Chargement du moteur principal...") or "Decrypting Core Engine..."
-    local _sub_txt = "v4.0.1  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
+    local _sub_txt = "v4.0.2  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
     local _bflags = 0
     for _, _fn in ipairs({ "ImGui_WindowFlags_NoTitleBar", "ImGui_WindowFlags_NoResize", "ImGui_WindowFlags_NoMove", "ImGui_WindowFlags_NoScrollbar", "ImGui_WindowFlags_NoScrollWithMouse", "ImGui_WindowFlags_NoCollapse", "ImGui_WindowFlags_NoSavedSettings", "ImGui_WindowFlags_TopMost" }) do
         if reaper[_fn] then _bflags = _bflags | reaper[_fn]() end

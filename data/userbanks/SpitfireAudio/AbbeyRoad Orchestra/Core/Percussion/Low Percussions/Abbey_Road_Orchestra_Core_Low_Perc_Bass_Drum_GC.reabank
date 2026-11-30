@@ -1,0 +1,41 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Low Percussions: Bass Drum GC
+// Default Spitfire Player Keyswitches: MIDI 0 .. MIDI 7
+// (C-1 .. G-1 when Middle C = C4  |  C-2 .. G-2 when Middle C = C3)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/Low Percussions" n="Bass Drum GC"
+//! m="Default keyswitches: MIDI 0 (C-1/C-2) through MIDI 7 (G-1/G-2)"
+//! id=8a4b2c10-6f3e-4d1a-9c02-a0b0c0d00001
+Bank * * Bass Drum GC
+
+//"Sticks" (MIDI 0 | C-1 / C-2)
+//! c=short i=note-eighth o=note:0
+1 Sticks
+
+//"Hard Felt" (MIDI 1 | C#-1 / C#-2)
+//! c=short-dark i=marcato-quarter o=note:1
+2 Hard Felt
+
+//"Medium Felt" (MIDI 2 | D-1 / D-2)
+//! c=short i=note-eighth o=note:2
+3 Medium Felt
+
+//"Poly Beater" (MIDI 3 | D#-1 / D#-2)
+//! c=short-dark i=marcato-quarter o=note:3
+4 Poly Beater
+
+//"Super Soft" (MIDI 4 | E-1 / E-2)
+//! c=short-light i=staccato-con-sord o=note:4
+5 Super Soft
+
+//"Brushes" (MIDI 5 | F-1 / F-2)
+//! c=short-light i=spiccato-brushed o=note:5
+6 Brushes
+
+//"Rute on Rim" (MIDI 6 | F#-1 / F#-2)
+//! c=short-light i=col-legno o=note:6
+7 Rute on Rim
+
+//"All In One" (MIDI 7 | G-1 / G-2)
+//! c=long i=note-whole o=note:7
+8 All In One

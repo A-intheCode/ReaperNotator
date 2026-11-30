@@ -1,0 +1,57 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Woodwinds: Oboes
+// Default Spitfire Player Keyswitches: MIDI 0 .. MIDI 11
+// (C-1 .. B-1 when Middle C = C4  |  C-2 .. B-2 when Middle C = C3)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Woodwinds" n="Oboes"
+//! m="Default keyswitches: MIDI 0 (C-1/C-2) through MIDI 11 (B-1/B-2)"
+//! id=8a4b2c10-6f3e-4d1a-9c05-a0b0c0d00002
+Bank * * Oboes
+
+//"Performance Legato" (MIDI 0 | C-1 / C-2)
+//! c=legato i=legato o=note:0
+20 Performance Legato
+
+//"Lyrical Legato" (MIDI 1 | C#-1 / C#-2)
+//! c=legato i=legato o=note:1
+21 Lyrical Legato
+
+//"Long" (MIDI 2 | D-1 / D-2)
+//! c=long i=note-whole o=note:2
+1 Long
+
+//"Long Sfz" (MIDI 3 | D#-1 / D#-2)
+//! c=long-dark i=marcato-half o=note:3
+9 Long Sfz
+
+//"Staccato" (MIDI 4 | E-1 / E-2)
+//! c=short i=staccato o=note:4
+40 Staccato
+
+//"Staccato Alt" (MIDI 5 | F-1 / F-2)
+//! c=short-light i=staccato o=note:5
+42 Staccato Alt
+
+//"Staccatissimo" (MIDI 6 | F#-1 / F#-2)
+//! c=short i=spiccato o=note:6
+41 Staccatissimo
+
+//"Marcato" (MIDI 7 | G-1 / G-2)
+//! c=short-dark i=marcato-quarter o=note:7
+52 Marcato
+
+//"Tenuto" (MIDI 8 | G#-1 / G#-2)
+//! c=short i=tenuto-eighth o=note:8
+50 Tenuto
+
+//"Trill Minor 2nd" (MIDI 9 | A-1 / A-2)
+//! c=long i=trill-min2 o=note:9
+70 Trill Minor 2nd
+
+//"Trill Major 2nd" (MIDI 10 | A#-1 / A#-2)
+//! c=long i=trill-maj2 o=note:10
+71 Trill Major 2nd
+
+//"Trill Minor 3rd" (MIDI 11 | B-1 / B-2)
+//! c=long i=trill-min3 o=note:11
+72 Trill Minor 3rd

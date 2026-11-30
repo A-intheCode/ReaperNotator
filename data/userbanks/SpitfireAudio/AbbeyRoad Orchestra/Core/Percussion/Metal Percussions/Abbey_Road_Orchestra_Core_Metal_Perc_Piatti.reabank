@@ -1,0 +1,12 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Metal Percussions: Piatti
+// Single technique mapped across keyboard (no keyswitches)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/Metal Percussions" n="Piatti"
+//! m="All hits mapped across keyboard (no keyswitches)"
+//! id=8a4b2c10-6f3e-4d1a-9c04-a0b0c0d00007
+Bank * * Piatti
+
+//"Piatti"
+//! c=short-dark i=marcato-quarter
+1 Piatti

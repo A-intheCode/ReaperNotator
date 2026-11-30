@@ -1,0 +1,12 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - High Percussions: Plastics
+// Single technique mapped across keyboard (no keyswitches)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/High Percussions" n="Plastics"
+//! m="All hits mapped across keyboard (no keyswitches)"
+//! id=8a4b2c10-6f3e-4d1a-9c03-a0b0c0d00010
+Bank * * Plastics
+
+//"Sticks"
+//! c=short i=note-eighth
+1 Sticks

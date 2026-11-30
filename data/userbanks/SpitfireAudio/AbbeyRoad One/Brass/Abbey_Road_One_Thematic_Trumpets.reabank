@@ -1,0 +1,37 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road One - Brass: Thematic Trumpets
+// Default Spitfire Player Keyswitches: MIDI 0 .. MIDI 6
+// (C-1 .. F#-1 when Middle C = C4  |  C-2 .. F#-2 when Middle C = C3)
+//************************************************************************************
+//! g="Spitfire/Abbey Road One/Brass" n="Thematic Trumpets"
+//! m="Default keyswitches: MIDI 0 (C-1/C-2) through MIDI 6 (F#-1/F#-2)"
+//! id=8a4b2c11-6f3e-4d1a-9c01-a0b0c0d00001
+Bank * * Thematic Trumpets
+
+//"Legato" (MIDI 0 | C-1 / C-2)
+//! c=legato i=legato o=note:0
+20 Legato
+
+//"Long" (MIDI 1 | C#-1 / C#-2)
+//! c=long i=note-whole o=note:1
+1 Long
+
+//"Long Sfz" (MIDI 2 | D-1 / D-2)
+//! c=long-dark i=marcato-half o=note:2
+9 Long Sfz
+
+//"Staccatissimo" (MIDI 3 | D#-1 / D#-2)
+//! c=short i=spiccato o=note:3
+41 Staccatissimo
+
+//"Staccato" (MIDI 4 | E-1 / E-2)
+//! c=short i=staccato o=note:4
+40 Staccato
+
+//"Tenuto" (MIDI 5 | F-1 / F-2)
+//! c=short i=tenuto-eighth o=note:5
+50 Tenuto
+
+//"Marcato" (MIDI 6 | F#-1 / F#-2)
+//! c=short-dark i=marcato-quarter o=note:6
+52 Marcato

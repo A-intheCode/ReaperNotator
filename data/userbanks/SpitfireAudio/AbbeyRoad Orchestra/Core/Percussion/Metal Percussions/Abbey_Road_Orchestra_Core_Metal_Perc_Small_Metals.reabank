@@ -1,0 +1,65 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - Metal Percussions: Small Metals
+// Default Spitfire Player Keyswitches: MIDI 0 .. MIDI 13
+// (C-1 .. C#0 when Middle C = C4  |  C-2 .. C#-1 when Middle C = C3)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/Metal Percussions" n="Small Metals"
+//! m="Default keyswitches: MIDI 0 (C-1/C-2) through MIDI 13 (C#0/C#-1)"
+//! id=8a4b2c10-6f3e-4d1a-9c04-a0b0c0d00009
+Bank * * Small Metals
+
+//"Agogos" (MIDI 0 | C-1 / C-2)
+//! c=short i=note-eighth o=note:0
+1 Agogos
+
+//"Bell Tree" (MIDI 1 | C#-1 / C#-2)
+//! c=fx i=harmonics o=note:1
+2 Bell Tree
+
+//"Cabassa" (MIDI 2 | D-1 / D-2)
+//! c=short-light i=spiccato-brushed o=note:2
+3 Cabassa
+
+//"Chain Drops" (MIDI 3 | D#-1 / D#-2)
+//! c=fx i=marcato-quarter o=note:3
+4 Chain Drops
+
+//"Cowbells" (MIDI 4 | E-1 / E-2)
+//! c=short i=note-eighth o=note:4
+5 Cowbells
+
+//"Finger Cymbals" (MIDI 5 | F-1 / F-2)
+//! c=short-light i=harmonics o=note:5
+6 Finger Cymbals
+
+//"Guira" (MIDI 6 | F#-1 / F#-2)
+//! c=short-light i=spiccato-brushed o=note:6
+7 Guira
+
+//"Mark Tree" (MIDI 7 | G-1 / G-2)
+//! c=fx i=harmonics o=note:7
+8 Mark Tree
+
+//"Reco-Reco" (MIDI 8 | G#-1 / G#-2)
+//! c=short-light i=spiccato-brushed o=note:8
+9 Reco-Reco
+
+//"Sleigh/Indian Bells" (MIDI 9 | A-1 / A-2)
+//! c=short-light i=tremolo o=note:9
+10 Sleigh/Indian Bells
+
+//"Spring Coil" (MIDI 10 | A#-1 / A#-2)
+//! c=fx i=harmonics o=note:10
+11 Spring Coil
+
+//"Tambourines" (MIDI 11 | B-1 / B-2)
+//! c=short i=note-eighth o=note:11
+12 Tambourines
+
+//"Triangles" (MIDI 12 | C0 / C-1)
+//! c=short-light i=harmonics o=note:12
+13 Triangles
+
+//"Wind Chimes" (MIDI 13 | C#0 / C#-1)
+//! c=fx i=harmonics o=note:13
+14 Wind Chimes

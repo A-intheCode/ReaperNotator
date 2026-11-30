@@ -1,0 +1,12 @@
+//************************************************************************************
+// Spitfire Audio - Abbey Road Orchestra (Core) - High Percussions: Mini Bongos
+// Single technique mapped across keyboard (no keyswitches)
+//************************************************************************************
+//! g="Spitfire/Abbey Road Orchestra Core/Percussion/High Percussions" n="Mini Bongos"
+//! m="All hits mapped across keyboard (no keyswitches)"
+//! id=8a4b2c10-6f3e-4d1a-9c03-a0b0c0d00008
+Bank * * Mini Bongos
+
+//"Hands"
+//! c=short-light i=spiccato-brushed
+1 Hands
