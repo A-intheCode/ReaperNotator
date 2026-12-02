@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="REAPER-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.0.2: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.0.3: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[REAPER Notator 4.0.2 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[REAPER Notator 4.0.3 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/ReaperNotator</link>
       </metadata>
-      <version name="4.0.2" author="A-intheCode" time="2026-11-30T21:49:24Z">
+      <version name="4.0.3" author="A-intheCode" time="2026-12-02T23:29:28Z">
         <changelog><![CDATA[
-+ v4.0.2:
-  - Optional Reaticulate Userbanks now included under data/userbanks/ for free personal use (not auto-linked — copy any desired .reabank into your own Reaticulate.reabank): Spitfire Audio Abbey Road Orchestra Core (Strings, Woodwinds, Low/High/Metal Percussions) and Abbey Road One (Thematic Horns, Thematic Trumpets) — all keyswitches mapped for Middle C = C4 (starting at C-1 / MIDI 0)
++ v4.0.3:
+  - Automated Drum Map Key Scanner (Sound 1..X) inside Drum Map Manager with sample-accurate Notator_Drum_Scanner.jsfx, automatic long cymbal/clash decay waiting (live dB readout & -56 dB hysteresis), optional Silent Scan, custom prefix/range/channel, Keep Existing mode, automatic GM suppression, and 100% track state restoration
+  - Global Text-Input, Popup & Modal Hotkey Isolation preventing accidental note deletions (Delete/Backspace) and stray shortcuts while typing in Stencils Search, Drum Map Manager, or any text/number field or modal
+  - Native Mute / Unmute Selected Notes (Canvas & Piano Roll, tied-chain aware) + customizable 'Muted Notes' color swatch in Settings -> Appearance & Colors
+  - Dynamics-to-End CC propagation, running-dynamic hairpin anchoring, consecutive same-direction hairpin support, and non-blocking amber courtesy hints for repeated dynamics in Score Validator
         ]]></changelog>
         <source main="main">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/reaper_native_notator.lua</source>
         <source file="notator_3_core.bin">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/notator_3_core.bin</source>
@@ -29,6 +32,7 @@
         <source file="effects/notator_audition_router.jsfx">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/notator_audition_router.jsfx</source>
         <source file="effects/Notator_Attack_Detector.jsfx">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_Attack_Detector.jsfx</source>
         <source file="effects/Notator_Articulation_Delay.jsfx">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_Articulation_Delay.jsfx</source>
+        <source file="effects/Notator_Drum_Scanner.jsfx">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_Drum_Scanner.jsfx</source>
         <source file="effects/Notator_SynthV_MIDI_Mute.jsfx">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_SynthV_MIDI_Mute.jsfx</source>
         <source file="effects/Notator_Acoustic_Master.vst3">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_Acoustic_Master.vst3</source>
         <source file="effects/Notator_Acoustic_Master_macOS.zip">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/effects/Notator_Acoustic_Master_macOS.zip</source>

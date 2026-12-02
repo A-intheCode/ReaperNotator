@@ -1,22 +1,27 @@
-# REAPER Notator 4.0.2 (Exclusive Release)
+# REAPER Notator 4.0.3 (Exclusive Release)
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-red.svg)](LICENSE)
-[![Version: 4.0.2](https://img.shields.io/badge/Version-4.0.2-gold.svg)](#)
+[![Version: 4.0.3](https://img.shields.io/badge/Version-4.0.3-gold.svg)](#)
 [![REAPER](https://img.shields.io/badge/REAPER-v7.0+-orange.svg)](https://www.reaper.fm/)
 [![ReaImGui](https://img.shields.io/badge/ReaImGui-v0.10%2B%20Required-brightgreen.svg)](https://github.com/cfillion/reaimgui)
 [![Reaticulate](https://img.shields.io/badge/Reaticulate-Required-blueviolet.svg)](https://reaticulate.com/)
 
-> **REAPER Notator 4.0.2** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
+> **REAPER Notator 4.0.3** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
 
 > [!NOTE]
 > **Platform Compatibility — Master Acoustic Studio (`Notator Acoustic Master` VST3):**
-> - **REAPER Notator 4.0.2 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
+> - **REAPER Notator 4.0.3 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
 > - The built-in **Master Acoustic Studio (`Notator Acoustic Master` 64-bit VST3)** works **exclusively on Windows (x64) and macOS Universal2 (Intel & Apple Silicon)**. **Linux is not supported** (on Linux, the Mastering button in the Tools drawer is greyed out with the tooltip `"Linux not supported"`).
 
 ---
 
-## What's New in v4.0.2
+## What's New in v4.0.3
 
+- **Automated Drum Map Key Scanner (`Sound 1..X`), Global Input Hotkey Isolation, Mute Notes & Dynamics/Validator Fixes (v4.0.3):**
+  - **Automated Drum Map Key Scanner (`🔍 Auto-Scan Active Drum Keys`)**: Built directly into the **🥁 Drum Map Manager** with sample-accurate `Notator_Drum_Scanner.jsfx`. Automatically probes MIDI keys (`0–127` or `Drums 24–96`), detects every sounding VSTi key while waiting for long crashes/clashes/gongs to fully decay (up to 12 s with live dB readout & -56 dB hysteresis), supports optional **🔇 Silent Scan**, customizable prefix/channel & **Keep existing**, automatically hides General MIDI defaults on unmapped keys, jumps Piano Roll straight to `Sound 1`, and restores 100% of all project tracks' Arm/Monitor/Input states on completion or cancel.
+  - **Global Text-Input, Popup & Modal Hotkey Isolation**: Strictly blocks `Delete`/`Backspace` and all notation shortcuts whenever typing inside Piano Roll Stencils search, Drum Map Manager, or any text/number field, popup, or modal—preventing accidental note deletion.
+  - **Native Mute / Unmute Selected Notes & Custom `Muted Notes` Color**: Mute/unmute selected notes (including tied chains) natively via right-click across Score Canvas & Piano Roll while keeping them visible & editable, with a dedicated `Muted Notes` color picker in **Settings → Appearance & Colors**.
+  - **Dynamics-to-End, Hairpin Anchoring & Validator Courtesy Hints**: Single dynamics hold CC1/CC11 through item end & across subsequent items, hairpins anchor cleanly to the active running dynamic, consecutive same-direction hairpins (`< <`, `> >`) are supported, and repeated courtesy dynamics appear as amber hints instead of red errors.
 - **Optional Reaticulate Userbanks Included Under `data/userbanks/` (v4.0.2):** Includes 60 standalone, opt-in `.reabank` userbank templates under `data/userbanks/` for free personal use (not auto-linked—simply copy any desired bank into your own `Reaticulate.reabank`): **Spitfire Audio Abbey Road Orchestra Core** (Strings: 1st & 2nd Violins, Violas, Cellos, Basses; Woodwinds: Flutes, Oboes, Clarinets, Bassoons; Percussion: Low, High & Metal Percussions) and **Abbey Road One** (Brass: Thematic Horns, Thematic Trumpets), all mapped for **Middle C = C4** (standard MIDI note keyswitches starting at `C-1` / MIDI `0`).
 - **Stability Updates, Synthesizer V Studio Pro 2 Overwrite Protection & MIDI Playback Mute, TAB String/Fret Menu & Smooth Line AA Fix (v4.0.1):** Fixed Synthesizer V Studio Pro 2 lyric/note overwrite & accidental delete errors (strict protection + 3-choice confirmation modal + 1-click Import Notes & Lyrics from SynthV), added automatic track MIDI playback mute (`Notator_SynthV_MIDI_Mute.jsfx`) so SynthV tracks never double-trigger while score notes stay visible & lyric-bindable, added right-click `🎸 String / Fret Assignment` for TAB tracks, and fixed permanent global persistence for `Smooth Line Anti-Aliasing (AA)`. **Important:** After updating, click **Scripts → Rescan** inside Synthesizer V Studio Pro 2 to activate the updated v11 bridge scripts.
 - **Critical Fix — Negative Delay Scanning Save Error, Automatic Self-Healing & Bottom Bar Access (v4.0):** Calibrated articulation delays and manual overrides now save exclusively in REAPER-Notator's own `data/articulation_delays.json` (right next to `data/articulation_overlaps.json`, protected from ReaPack overwrites), backed by automatic Self-Healing (`🔧 Heal DB`) that repairs mismatched metadata, removes phantom articulations from other banks, blocks cross-instrument `.rpp` snapshot pollution, and recovers corrupt JSON files. Added **`⏱ Negative Delay Settings`** directly in the Bottom Bar between `🎼 MusicXML...` and `⚙ Settings & Shortcuts`, **`📂 Open Folder`**, and 1-click **`💾 Save to Active Articulation (JSON)`**.
@@ -50,14 +55,14 @@
    ```text
    https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/index.xml
    ```
-4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `REAPER Notator 4.0.2`, right-click → **Install**, and click **Apply**.
+4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `REAPER Notator 4.0.3`, right-click → **Install**, and click **Apply**.
 5. Run `Script: reaper_native_notator.lua` from the REAPER Actions list (`?`).
 
 ---
 
 ## Documentation
 
-- 📖 **[Official User Manual & Function Reference (v4.0.2 PDF)](docs/reaper_notator_user_manual.pdf)**
+- 📖 **[Official User Manual & Function Reference (v4.0.3 PDF)](docs/reaper_notator_user_manual.pdf)**
 
 ---
 
@@ -65,11 +70,11 @@
 
 **Copyright © 2026 A-intheCode. All Rights Reserved.**
 
-This repository distributes the compiled/encrypted binary release of **REAPER Notator 4.0.2**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
+This repository distributes the compiled/encrypted binary release of **REAPER Notator 4.0.3**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
 
 > [!CAUTION]
 > **Strict Legal Notice (EN):**  
-> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **REAPER Notator 4.0.2** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
+> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **REAPER Notator 4.0.3** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
 >
 > **Strikter Rechtlicher Hinweis (DE):**  
-> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **REAPER Notator 4.0.2** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
+> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **REAPER Notator 4.0.3** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.

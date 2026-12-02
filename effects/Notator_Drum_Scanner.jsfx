@@ -1,0 +1,70 @@
+desc:REAPER Notator - Drum Map Key Scanner Probe
+// @description Sample-accurate peak & residual-tail probe for automated MIDI drum key discovery (with optional silent monitor pass-through)
+// @author REAPER Notator
+
+slider1:0<0,2,0.0001>Measured Probe Peak (Linear)
+slider2:0<0,2,0.0001>Live Residual Peak (Linear)
+slider3:-120<-120,12,0.1>Measured Peak Level (dB)
+slider4:0<0,1,1{Idle,Measuring}>Status
+slider5:0<0,1,1{Off,Arm}>Arm Probe Trigger
+slider6:0<0,1,1{Audible,Silent Scan}>Mute Monitor Output
+
+@init
+ext_noinit = 1;
+status = 0;
+prev_arm = 0;
+meas_peak = 0.0;
+live_env = 0.0;
+block_peak = 0.0;
+decay_coeff = exp(-1.0 / max(1.0, 0.025 * srate));
+
+@slider
+(slider5 >= 0.5 && prev_arm < 0.5) ? (
+  meas_peak = 0.0;
+  status = 1;
+  slider1 = 0.0;
+  slider3 = -120.0;
+  slider4 = 1;
+);
+(slider5 < 0.5 && prev_arm >= 0.5) ? (
+  status = 0;
+  slider4 = 0;
+);
+prev_arm = slider5;
+
+@block
+slider1 = min(2.0, meas_peak);
+slider2 = min(2.0, max(live_env, block_peak));
+slider3 = (meas_peak > 0.000001) ? (floor((20.0 * log10(meas_peak)) * 10.0 + 0.5) * 0.1) : -120.0;
+block_peak = 0.0;
+while (midirecv(offset, msg1, msg2, msg3)) (
+  midisend(offset, msg1, msg2, msg3);
+);
+
+@sample
+cur_amp = max(abs(spl0), abs(spl1));
+(cur_amp > block_peak) ? (block_peak = cur_amp;);
+
+(cur_amp > live_env) ? (
+  live_env = cur_amp;
+) : (
+  live_env = live_env * decay_coeff;
+);
+
+(status == 1 && cur_amp > meas_peak) ? (
+  meas_peak = cur_amp;
+  slider1 = min(2.0, meas_peak);
+  slider3 = floor((20.0 * log10(max(0.000001, meas_peak))) * 10.0 + 0.5) * 0.1;
+);
+
+// Measure BEFORE optional silent-scan mute so REAPER keeps processing the VSTi at 100%!
+(slider6 >= 0.5) ? (
+  spl0 = 0.0;
+  spl1 = 0.0;
+);
+
+@gfx
+0;
+
+@serialize
+0;
