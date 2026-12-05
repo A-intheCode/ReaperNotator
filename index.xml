@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="REAPER-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.0.5: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.1: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[REAPER Notator 4.0.5 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[REAPER Notator 4.1 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/ReaperNotator</link>
       </metadata>
-      <version name="4.0.5" author="A-intheCode" time="2026-12-03T22:37:35Z">
+      <version name="4.1" author="A-intheCode" time="2026-12-05T13:48:06Z">
         <changelog><![CDATA[
-+ v4.0.5:
-  - View Controls Stability Fix for Mouse Navigation
++ v4.1:
+  - Synthesizer V Studio 2 Pro Single-Instance SATB Choir Hub (Bridge v18): Run full multi-voice choirs inside ONE shared SynthV VST3i instance (shared AI Voicebank RAM & thread pool, Zero-ReRender 1:1 per-item clips, REAPER Mute/Solo -> SynthV TrackMixer sync, crash-proof 1-click migration & Link/Unlink)
+  - 1-Click Complete SATB Choir Setup (+ Create SATB Choir): Builds the zero-feedback 6-track SATB folder construct (Choir Master Bus, 1 SynthV Hub, Soprano/Alto/Tenor/Bass staves with Elaine Gould clefs & starter items) with automatic plugin availability guard
+  - Strict Elaine Gould SATB Choir Sorting (Sort Choir Tracks SATB) synchronized across REAPER TCP, Score Canvas, SynthV Hub & Multi-Out buses
+  - Optional Multi-Out Audio Routing (up to 16 Stereo Pairs / 32ch): Routes each SynthV voice back to its REAPER choir track with zero MIDI feedback for per-voice FX, Pan & Volume (SynthV: Settings -> Audio & MIDI -> Plugin Channel Layout -> Track Combined)
+  - Redesigned Color-Coded Collapsible Lyrics Panel (+15% wider, 5 color-coded sub-panels with SynthV Sync open by default, Expand/Collapse All & persistent state)
+  - Bounce SynthV -> Audio & RAM/CPU Sleep/Wake Saver (Stereo Hub auto-solo & Multi-Out post-FX bounce, Auto-Mute, 1-click Unmute re-edit & Auto-Offline)
+  - Lyric Lane Marquee Selection & Syllable Copy/Cut/Paste (Ctrl+C/X/V & Delete directly on the Lyric Lane for fast single-track, cross-track & multi-track verse reuse)
+  - Updated Illustrated User Manual (PDF) with 4 new high-resolution Lyrics & SynthV v2.3.1 figures, Bridge Update & Multi-Out setup guides
+  - IMPORTANT: After updating, click 'Update SynthV v2 Bridge Scripts' in the Lyrics panel and run 'Scripts -> Rescan' inside Synthesizer V Studio 2 Pro!
         ]]></changelog>
         <source main="main">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/reaper_native_notator.lua</source>
         <source file="notator_3_core.bin">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/notator_3_core.bin</source>

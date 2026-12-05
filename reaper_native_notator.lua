@@ -1,11 +1,19 @@
--- @description REAPER Notator 4.0.5: Native Musical Notation & Engraving Suite
+-- @description REAPER Notator 4.1: Native Musical Notation & Engraving Suite
 -- @author A-intheCode
--- @version 4.0.5
+-- @version 4.1
 -- @changelog
---   + v4.0.5:
---     - View Controls Stability Fix for Mouse Navigation
+--   + v4.1:
+--     - Synthesizer V Studio 2 Pro Single-Instance SATB Choir Hub (Bridge v18): Run full multi-voice choirs inside ONE shared SynthV VST3i instance (shared AI Voicebank RAM & thread pool, Zero-ReRender 1:1 per-item clips, REAPER Mute/Solo -> SynthV TrackMixer sync, crash-proof 1-click migration & Link/Unlink)
+--     - 1-Click Complete SATB Choir Setup (+ Create SATB Choir): Builds the zero-feedback 6-track SATB folder construct (Choir Master Bus, 1 SynthV Hub, Soprano/Alto/Tenor/Bass staves with Elaine Gould clefs & starter items) with automatic plugin availability guard
+--     - Strict Elaine Gould SATB Choir Sorting (Sort Choir Tracks SATB) synchronized across REAPER TCP, Score Canvas, SynthV Hub & Multi-Out buses
+--     - Optional Multi-Out Audio Routing (up to 16 Stereo Pairs / 32ch): Routes each SynthV voice back to its REAPER choir track with zero MIDI feedback for per-voice FX, Pan & Volume (SynthV: Settings -> Audio & MIDI -> Plugin Channel Layout -> Track Combined)
+--     - Redesigned Color-Coded Collapsible Lyrics Panel (+15% wider, 5 color-coded sub-panels with SynthV Sync open by default, Expand/Collapse All & persistent state)
+--     - Bounce SynthV -> Audio & RAM/CPU Sleep/Wake Saver (Stereo Hub auto-solo & Multi-Out post-FX bounce, Auto-Mute, 1-click Unmute re-edit & Auto-Offline)
+--     - Lyric Lane Marquee Selection & Syllable Copy/Cut/Paste (Ctrl+C/X/V & Delete directly on the Lyric Lane for fast single-track, cross-track & multi-track verse reuse)
+--     - Updated Illustrated User Manual (PDF) with 4 new high-resolution Lyrics & SynthV v2.3.1 figures, Bridge Update & Multi-Out setup guides
+--     - IMPORTANT: After updating, click 'Update SynthV v2 Bridge Scripts' in the Lyrics panel and run 'Scripts -> Rescan' inside Synthesizer V Studio 2 Pro!
 -- @about
---   # REAPER Notator 4.0.5 (Exclusive Edition)
+--   # REAPER Notator 4.1 (Exclusive Edition)
 --   Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER.
 --   Requires ReaImGui v0.10+ (Dear ImGui for REAPER by cfillion) and Reaticulate.
 --   Note: Master Acoustic Studio VST3 ('Notator Acoustic Master') is supported on Windows (x64) and macOS (Universal2) only — Linux not supported.
@@ -68,7 +76,7 @@ local _0x3c = _0x2b .. "notator_3_core.bin"
 local _0x4d = io.open(_0x3c, "rb")
 if not _0x4d then
     if reaper and reaper.MB then
-        reaper.MB("REAPER Notator 4.0.5 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.0.5 - Integrity Error", 0)
+        reaper.MB("REAPER Notator 4.1 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.1 - Integrity Error", 0)
     end
     return
 end
@@ -77,7 +85,7 @@ _0x4d:close()
 
 if not _0x5e or #_0x5e < 16 or _0x5e:sub(1, 4) ~= "RN30" then
     if reaper and reaper.MB then
-        reaper.MB("Corrupted or invalid REAPER Notator 4.0.5 core binary.", "REAPER Notator 4.0.5 - Integrity Error", 0)
+        reaper.MB("Corrupted or invalid REAPER Notator 4.1 core binary.", "REAPER Notator 4.1 - Integrity Error", 0)
     end
     return
 end
@@ -143,7 +151,7 @@ end
 local _has_imgui = reaper and reaper.APIExists and reaper.APIExists("ImGui_CreateContext") and reaper.defer
 if _has_imgui then
     local _cfg = (reaper.APIExists("ImGui_ConfigFlags_None") and reaper.ImGui_ConfigFlags_None()) or 0
-    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.0.5", _cfg)
+    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.1", _cfg)
     if reaper.APIExists("ImGui_SetConfigVar") and reaper.APIExists("ImGui_ConfigVar_WindowsResizeFromEdges") then
         reaper.ImGui_SetConfigVar(_bctx, reaper.ImGui_ConfigVar_WindowsResizeFromEdges(), 1)
     end
@@ -200,7 +208,7 @@ if _has_imgui then
 
     local _lang = (reaper.APIExists("GetExtState") and reaper.GetExtState("REAPER_Notator", "ui_language")) or "en"
     local _st_txt = (_lang == "de" and "Kern-Engine wird geladen...") or (_lang == "fr" and "Chargement du moteur principal...") or "Decrypting Core Engine..."
-    local _sub_txt = "v4.0.5  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
+    local _sub_txt = "v4.1  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
     local _bflags = 0
     for _, _fn in ipairs({ "ImGui_WindowFlags_NoTitleBar", "ImGui_WindowFlags_NoResize", "ImGui_WindowFlags_NoMove", "ImGui_WindowFlags_NoScrollbar", "ImGui_WindowFlags_NoScrollWithMouse", "ImGui_WindowFlags_NoCollapse", "ImGui_WindowFlags_NoSavedSettings", "ImGui_WindowFlags_TopMost" }) do
         if reaper[_fn] then _bflags = _bflags | reaper[_fn]() end
