@@ -1,11 +1,14 @@
--- @description REAPER Notator 4.1.1: Native Musical Notation & Engraving Suite
+-- @description REAPER Notator 4.1.2: Native Musical Notation & Engraving Suite
 -- @author A-intheCode
--- @version 4.1.1
+-- @version 4.1.2
 -- @changelog
---   + v4.1.1:
---     - Fixed Synthesizer V Studio 2 Pro synchronization mechanics (Bridge v20) to prevent incorrect SATB voice assignments and keep MIDI items mirrored 1:1 per track.
+--   + v4.1.2:
+--     - Major performance improvement across Synthesizer V Pro Bridge (v21), Zero-Scan playback, Negative Delay JSFX (compact queue — eliminates articulation-switch micro-stutters) & cached Choir lyrics.
+--     - Added Track-Name Match Instrument Playable Ranges (Score & Piano Roll Yellow/Red out-of-range warnings, 62 built-in instruments + Custom Instruments in data/instrument_ranges.json).
+--     - Added opt-in Live Performance Profiler HUD (Settings -> Performance: always-on-top live FPS & Notator Lua vs. REAPER/VSTi ms breakdown, 0% overhead when off).
+--     - IMPORTANT after updating: (1) Restart REAPER so all tracks load the updated Negative Delay JSFX. (2) Click 'Update SynthV v2 Bridge Scripts' in the Lyrics panel and run 'Scripts -> Rescan' inside Synthesizer V Studio Pro 2.
 -- @about
---   # REAPER Notator 4.1.1 (Exclusive Edition)
+--   # REAPER Notator 4.1.2 (Exclusive Edition)
 --   Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER.
 --   Requires ReaImGui v0.10+ (Dear ImGui for REAPER by cfillion) and Reaticulate.
 --   Note: Master Acoustic Studio VST3 ('Notator Acoustic Master') is supported on Windows (x64) and macOS (Universal2) only — Linux not supported.
@@ -68,7 +71,7 @@ local _0x3c = _0x2b .. "notator_3_core.bin"
 local _0x4d = io.open(_0x3c, "rb")
 if not _0x4d then
     if reaper and reaper.MB then
-        reaper.MB("REAPER Notator 4.1.1 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.1.1 - Integrity Error", 0)
+        reaper.MB("REAPER Notator 4.1.2 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.", "REAPER Notator 4.1.2 - Integrity Error", 0)
     end
     return
 end
@@ -77,7 +80,7 @@ _0x4d:close()
 
 if not _0x5e or #_0x5e < 16 or _0x5e:sub(1, 4) ~= "RN30" then
     if reaper and reaper.MB then
-        reaper.MB("Corrupted or invalid REAPER Notator 4.1.1 core binary.", "REAPER Notator 4.1.1 - Integrity Error", 0)
+        reaper.MB("Corrupted or invalid REAPER Notator 4.1.2 core binary.", "REAPER Notator 4.1.2 - Integrity Error", 0)
     end
     return
 end
@@ -143,7 +146,7 @@ end
 local _has_imgui = reaper and reaper.APIExists and reaper.APIExists("ImGui_CreateContext") and reaper.defer
 if _has_imgui then
     local _cfg = (reaper.APIExists("ImGui_ConfigFlags_None") and reaper.ImGui_ConfigFlags_None()) or 0
-    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.1.1", _cfg)
+    local _bctx = reaper.ImGui_CreateContext("REAPER Notator 4.1.2", _cfg)
     if reaper.APIExists("ImGui_SetConfigVar") and reaper.APIExists("ImGui_ConfigVar_WindowsResizeFromEdges") then
         reaper.ImGui_SetConfigVar(_bctx, reaper.ImGui_ConfigVar_WindowsResizeFromEdges(), 1)
     end
@@ -200,7 +203,7 @@ if _has_imgui then
 
     local _lang = (reaper.APIExists("GetExtState") and reaper.GetExtState("REAPER_Notator", "ui_language")) or "en"
     local _st_txt = (_lang == "de" and "Kern-Engine wird geladen...") or (_lang == "fr" and "Chargement du moteur principal...") or "Decrypting Core Engine..."
-    local _sub_txt = "v4.1.1  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
+    local _sub_txt = "v4.1.2  •  " .. ((_lang == "de" and "Native Musiknotation & Notensatz-Suite") or (_lang == "fr" and "Suite native de notation et gravure musicale") or "Native Musical Notation & Engraving Suite")
     local _bflags = 0
     for _, _fn in ipairs({ "ImGui_WindowFlags_NoTitleBar", "ImGui_WindowFlags_NoResize", "ImGui_WindowFlags_NoMove", "ImGui_WindowFlags_NoScrollbar", "ImGui_WindowFlags_NoScrollWithMouse", "ImGui_WindowFlags_NoCollapse", "ImGui_WindowFlags_NoSavedSettings", "ImGui_WindowFlags_TopMost" }) do
         if reaper[_fn] then _bflags = _bflags | reaper[_fn]() end

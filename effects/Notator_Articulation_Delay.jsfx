@@ -1,5 +1,5 @@
 desc:REAPER Notator - Per-Articulation Negative Delay Compensator
-// @description Glitch-free per-articulation MIDI lookahead delay compensator driven by REAPER Notator JSON database
+// @description Glitch-free per-articulation MIDI lookahead delay compensator driven by REAPER Notator JSON database (v2.0 Compact Queue)
 // @author REAPER Notator
 
 options:gmem=NotatorArtDelay
@@ -13,7 +13,7 @@ slider4:0<0,127,1>Current Active Program Change (PC)
 ext_noinit = 1;
 MAX_EVENTS = 2048;
 LOCAL_PC_BASE = 256; // Persisted 128-entry per-PC negative delay table (slots 256..383)
-BUF_BASE = 1024; // Each event = 4 slots: [target_sample, msg1, msg2, msg3]
+BUF_BASE = 1024; // Compact FIFO queue; each event = 4 slots: [target_sample, msg1, msg2, msg3]
 active_pc = 0; // Per-channel active PC at slots 0..15
 ch_i = 0;
 loop(16,
@@ -30,6 +30,11 @@ loop(16,
     init_pc += 1;
   );
 );
+last_g_ver = 0;
+last_slot_id = -1;
+last_slider3 = 999999;
+last_slider4 = -999;
+q_count = 0;
 sample_clock = 0;
 was_playing = 0;
 
@@ -42,34 +47,29 @@ file_var(0, local_default_mag);
 file_mem(0, LOCAL_PC_BASE, 128);
 
 function flush_queue() (
-  e_i = 0;
-  loop(MAX_EVENTS,
-    base = BUF_BASE + e_i * 4;
-    (base[0] > 0) ? (
-      midisend(0, base[1], base[2], base[3]);
-      base[0] = -1;
+  (q_count > 0) ? (
+    e_i = 0;
+    loop(q_count,
+      base = BUF_BASE + e_i * 4;
+      (base[0] > 0) ? (
+        midisend(0, base[1], base[2], base[3]);
+        base[0] = -1;
+      );
+      e_i += 1;
     );
-    e_i += 1;
+    q_count = 0;
   );
 );
 
 function push_event(t_samp, m1, m2, m3) (
-  e_i = 0;
-  placed = 0;
-  loop(MAX_EVENTS,
-    (!placed) ? (
-      base = BUF_BASE + e_i * 4;
-      (base[0] <= 0) ? (
-        base[0] = t_samp;
-        base[1] = m1;
-        base[2] = m2;
-        base[3] = m3;
-        placed = 1;
-      );
-    );
-    e_i += 1;
-  );
-  (!placed) ? (
+  (q_count < MAX_EVENTS) ? (
+    base = BUF_BASE + q_count * 4;
+    base[0] = t_samp;
+    base[1] = m1;
+    base[2] = m2;
+    base[3] = m3;
+    q_count += 1;
+  ) : (
     midisend(0, m1, m2, m3);
   );
 );
@@ -78,7 +78,7 @@ function push_event(t_samp, m1, m2, m3) (
 slot_id = max(1, min(512, floor(slider1 + 0.5)));
 g_base = slot_id * 256;
 g_valid = gmem[g_base + 2];
-(g_valid >= 0.5) ? (
+(g_valid >= 0.5 && (g_valid != last_g_ver || slot_id != last_slot_id)) ? (
   local_lookahead_ms = gmem[g_base + 0];
   local_default_mag = gmem[g_base + 1];
   s_pc = 0;
@@ -87,6 +87,8 @@ g_valid = gmem[g_base + 2];
     s_pc += 1;
   );
   local_table_valid = 1;
+  last_g_ver = g_valid;
+  last_slot_id = slot_id;
 );
 lookahead_ms = (local_table_valid >= 0.5) ? local_lookahead_ms : gmem[g_base + 0];
 default_delay_mag = (local_table_valid >= 0.5) ? local_default_mag : gmem[g_base + 1];
@@ -103,8 +105,12 @@ while (midirecv(offset, msg1, msg2, msg3)) (
   ch = msg1 & 0x0F;
 
   (st == 0xC0) ? (
-    active_pc[ch] = msg2 & 0x7F;
-    slider4 = active_pc[ch];
+    new_pc = msg2 & 0x7F;
+    active_pc[ch] = new_pc;
+    (new_pc != last_slider4) ? (
+      slider4 = new_pc;
+      last_slider4 = new_pc;
+    );
   );
 
   (!is_playing || lookahead_ms <= 0.5) ? (
@@ -116,7 +122,11 @@ while (midirecv(offset, msg1, msg2, msg3)) (
       ? ((cur_pc >= 0) ? LOCAL_PC_BASE[cur_pc] : default_delay_mag)
       : ((cur_pc >= 0) ? gmem[g_base + 128 + cur_pc] : default_delay_mag);
     (art_mag < 0) ? (art_mag = default_delay_mag;);
-    slider3 = -art_mag;
+    new_s3 = -art_mag;
+    (new_s3 != last_slider3) ? (
+      slider3 = new_s3;
+      last_slider3 = new_s3;
+    );
 
     hold_ms = max(0.0, lookahead_ms - art_mag);
     // Send Bank Select (CC0/CC32) and Program Change (0xC0) 12ms earlier so keyswitches settle before Note On
@@ -133,19 +143,31 @@ while (midirecv(offset, msg1, msg2, msg3)) (
   );
 );
 
-// Dispatch due events within this audio block
+// Dispatch due events within this audio block (order-preserving O(q_count) two-pointer compaction)
 (is_playing) ? (
   block_end = sample_clock + samplesblock;
-  e_i = 0;
-  loop(MAX_EVENTS,
-    base = BUF_BASE + e_i * 4;
-    t_s = base[0];
-    (t_s > 0 && t_s < block_end) ? (
-      out_off = max(0, min(samplesblock - 1, floor(t_s - sample_clock)));
-      midisend(out_off, base[1], base[2], base[3]);
-      base[0] = -1;
+  (q_count > 0) ? (
+    r_i = 0;
+    w_i = 0;
+    loop(q_count,
+      r_base = BUF_BASE + r_i * 4;
+      t_s = r_base[0];
+      (t_s > 0 && t_s < block_end) ? (
+        out_off = max(0, min(samplesblock - 1, floor(t_s - sample_clock)));
+        midisend(out_off, r_base[1], r_base[2], r_base[3]);
+      ) : (t_s > 0) ? (
+        (w_i != r_i) ? (
+          w_base = BUF_BASE + w_i * 4;
+          w_base[0] = t_s;
+          w_base[1] = r_base[1];
+          w_base[2] = r_base[2];
+          w_base[3] = r_base[3];
+        );
+        w_i += 1;
+      );
+      r_i += 1;
     );
-    e_i += 1;
+    q_count = w_i;
   );
   sample_clock = block_end;
 );

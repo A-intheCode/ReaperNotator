@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="REAPER-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.1.1: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.1.2: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[REAPER Notator 4.1.1 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[REAPER Notator 4.1.2 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/ReaperNotator</link>
       </metadata>
-      <version name="4.1.1" author="A-intheCode" time="2026-12-06T13:45:02Z">
+      <version name="4.1.2" author="A-intheCode" time="2026-12-09T01:16:17Z">
         <changelog><![CDATA[
-+ v4.1.1:
-  - Fixed Synthesizer V Studio 2 Pro synchronization mechanics (Bridge v20) to prevent incorrect SATB voice assignments and keep MIDI items mirrored 1:1 per track.
++ v4.1.2:
+  - Major performance improvement across Synthesizer V Pro Bridge (v21), Zero-Scan playback, Negative Delay JSFX (compact queue — eliminates articulation-switch micro-stutters) & cached Choir lyrics.
+  - Added Track-Name Match Instrument Playable Ranges (Score & Piano Roll Yellow/Red out-of-range warnings, 62 built-in instruments + Custom Instruments in data/instrument_ranges.json).
+  - Added opt-in Live Performance Profiler HUD (Settings -> Performance: always-on-top live FPS & Notator Lua vs. REAPER/VSTi ms breakdown, 0% overhead when off).
+  - IMPORTANT after updating: (1) Restart REAPER so all tracks load the updated Negative Delay JSFX. (2) Click 'Update SynthV v2 Bridge Scripts' in the Lyrics panel and run 'Scripts -> Rescan' inside Synthesizer V Studio Pro 2.
         ]]></changelog>
         <source main="main">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/reaper_native_notator.lua</source>
         <source file="notator_3_core.bin">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/notator_3_core.bin</source>
